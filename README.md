@@ -73,3 +73,43 @@ ng version
 ng new kafka-poc-ui --defaults --no-routing --prefix=kp --package-manager=npm
 ng serve
 ```
+
+## Next commit
+
+Commandes appliquées :
+
+```
+ng add @playwright/test
+ng add @angular-eslint/schematics
+npm install --save-dev eslint-config-prettier eslint-plugin-prettier
+```
+
+Des erreurs de ESLint avec angular 22 ont nécessité les commandes suivantes :
+
+```
+# Désinstallation propre
+npm uninstall @angular-eslint/eslint-plugin @angular-eslint/eslint-plugin-template
+
+#eslint.config.js à remplacer pour être conforme à Angular 22
+npm install --save-dev @eslint/js typescript-eslint angular-eslint
+
+#maj package.json
+"scripts": {
+  "lint": "eslint . --max-warnings 0"
+}
+```
+
+Les commandes de routine en développement quotidien
+
+```
+#Lance Vitest (Unit tests)
+ng test
+#Lance Playwright (E2E tests).
+ng e2e
+#Lance ESLint (Qualité de code)
+npm run lint
+#Nettoie tout ton code selon tes règles Prettier
+npx prettier --write .
+```
+
+Dans eslint.config.js, mettre à jour le prefix des selector de composants comme précisé à la création de l'app angular ; càd "kp" (cf. angular.json)
