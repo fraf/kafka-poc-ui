@@ -113,3 +113,18 @@ npx prettier --write .
 ```
 
 Dans eslint.config.js, mettre à jour le prefix des selector de composants comme précisé à la création de l'app angular ; càd "kp" (cf. angular.json)
+
+## Installation Mistral VIBE
+
+1. Aller sur https://mistral.ai/fr/products/vibe/
+2. Prendre la version gratuite, créer un compte. Configurer l'espace admin, notamment otenir une API KEY.
+3. Se rendre à l'URL du chat : https://chat.mistral.ai/chat
+4. Suivre la documentation vibe pour l'installation : https://docs.mistral.ai/vibe/code/cli/install-setup
+ou
+1. Possibilité d'utilisé le plugin cline sous VSCode et de la branche sur mistral AI (API KEY à préciser requise)
+
+## Installation de PrimeNG
+npm install primeng@latest @primeng/themes (ajouter --legacy-peer-deps pour ignorer les dependances et forcer l'install même si non aligné avec version angular)
+
+## Lancement de l'interface Angualr
+ng serve --proxy-config proxy.conf.json (si proxy CORS présent côté front end au lieu de backend)

@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { PersonComponent } from "./person/person.component";
+import { ButtonDemo } from "./common/primeng-button-demo";
 
 @Component({
   selector: 'kp-root',
-  imports: [PersonComponent],
+  imports: [PersonComponent, ButtonDemo],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
