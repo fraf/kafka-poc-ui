@@ -111,3 +111,5 @@ npm run lint
 #Nettoie tout ton code selon tes règles Prettier
 npx prettier --write .
 ```
+
+Dans eslint.config.js, mettre à jour le prefix des selector de composants comme précisé à la création de l'app angular ; càd "kp" (cf. angular.json)
