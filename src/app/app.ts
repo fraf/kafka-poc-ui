@@ -1,8 +1,9 @@
 import { Component, signal } from '@angular/core';
+import { PersonComponent } from "./person/person.component";
 
 @Component({
-  selector: 'app-root',
-  imports: [],
+  selector: 'kp-root',
+  imports: [PersonComponent],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
