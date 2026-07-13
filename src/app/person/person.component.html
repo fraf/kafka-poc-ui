@@ -1,14 +1,19 @@
-<table>
-  <thead>
-    <tr>
-      <th>Firstname</th>
-      <th>Lastname</th>
-      <th>Age</th>
-    </tr>
-  </thead>
-  <tbody>
-    <button (click)="addPersons(3)">Ajouter 3 personnes</button>
-    @for (person of persons(); track person ?? $index) {
+<div class="card">
+  <!-- On sort le bouton du tableau pour avoir une structure HTML propre -->
+  <div style="margin-bottom: 1rem;">
+    <p-button label="Ajouter 3 personnes" (onClick)="addPersons(3)" />
+  </div>
+
+  <!-- Tableau basique PrimeNG -->
+  <p-table [value]="persons()">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Firstname</th>
+        <th>Lastname</th>
+        <th>Age</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-person let-index="rowIndex">
       @if (person) {
         <tr>
           <td>{{ person.firstname }}</td>
@@ -17,9 +22,11 @@
         </tr>
       } @else {
         <tr>
-          <td colspan="3" class="loading">Ligne en cours de génération...</td>
+          <td colspan="3" class="loading" style="color: var(--p-text-muted-color); font-style: italic;">
+            Ligne en cours de génération...
+          </td>
         </tr>
       }
-    }
-  </tbody>
-</table>
+    </ng-template>
+  </p-table>
+</div>

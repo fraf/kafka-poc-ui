@@ -1,11 +1,14 @@
 import { Component, inject, signal, effect } from '@angular/core';
 import { PersonService } from './person.service';
 import { PersonDto } from './person.model';
+import { TableModule } from 'primeng/table';
+import { ButtonModule } from 'primeng/button';
 
 @Component({
   selector: 'kp-person',
   templateUrl: './person.component.html',
   standalone: true,
+  imports: [TableModule, ButtonModule],
 })
 export class PersonComponent {
   private personService = inject(PersonService);
