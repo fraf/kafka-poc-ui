@@ -1,0 +1,47 @@
+<div class="home">
+  <p-card header="Bienvenue sur Kafka POC UI" class="welcome-card">
+    <p class="description">
+      Application de demonstration avec Angular 20+, PrimeNG et architecture moderne.
+    </p>
+    <div class="actions">
+      <p-button 
+        label="Acceder aux Personnes" 
+        icon="pi pi-users"
+        routerLink="/persons"
+        class="p-button-lg"
+      />
+    </div>
+  </p-card>
+
+  <div class="stats-grid">
+    <p-card class="stat-card">
+      <div class="stat-content">
+        <i class="pi pi-chart-line stat-icon"></i>
+        <div class="stat-info">
+          <span class="stat-value">0</span>
+          <span class="stat-label">Personnes generees</span>
+        </div>
+      </div>
+    </p-card>
+
+    <p-card class="stat-card">
+      <div class="stat-content">
+        <i class="pi pi-database stat-icon"></i>
+        <div class="stat-info">
+          <span class="stat-value">API</span>
+          <span class="stat-label">Status: OK</span>
+        </div>
+      </div>
+    </p-card>
+
+    <p-card class="stat-card">
+      <div class="stat-content">
+        <i class="pi pi-cog stat-icon"></i>
+        <div class="stat-info">
+          <span class="stat-value">v1.0</span>
+          <span class="stat-label">Version</span>
+        </div>
+      </div>
+    </p-card>
+  </div>
+</div>

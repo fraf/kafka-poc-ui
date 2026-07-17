@@ -1,14 +1,24 @@
-<table>
-  <thead>
-    <tr>
-      <th>Firstname</th>
-      <th>Lastname</th>
-      <th>Age</th>
-    </tr>
-  </thead>
-  <tbody>
-    <button (click)="addPersons(3)">Ajouter 3 personnes</button>
-    @for (person of persons(); track person ?? $index) {
+<div class="card" [style.cursor]="isGenerating() ? 'wait' : 'default'">
+  <!-- On sort le bouton du tableau pour avoir une structure HTML propre -->
+  <div style="margin-bottom: 1rem;">
+    <p-button 
+      [label]="isGenerating() ? 'Generation...' : 'Ajouter 3 personnes'" 
+      [icon]="isGenerating() ? 'pi pi-spin pi-spinner' : 'pi pi-plus'"
+      (onClick)="addPersons(3)" 
+      [disabled]="isGenerating()"
+    />
+  </div>
+
+  <!-- Tableau basique PrimeNG -->
+  <p-table [value]="persons()">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Firstname</th>
+        <th>Lastname</th>
+        <th>Age</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-person let-index="rowIndex">
       @if (person) {
         <tr>
           <td>{{ person.firstname }}</td>
@@ -17,9 +27,12 @@
         </tr>
       } @else {
         <tr>
-          <td colspan="3" class="loading">Ligne en cours de génération...</td>
+          <td colspan="3" class="loading" style="color: var(--p-text-muted-color); font-style: italic;">
+            <i class="pi pi-spin pi-spinner" style="margin-right: 0.5rem;"></i>
+            Generation en cours...
+          </td>
         </tr>
       }
-    }
-  </tbody>
-</table>
+    </ng-template>
+  </p-table>
+</div>

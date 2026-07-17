@@ -1,0 +1,33 @@
+<div class="shell">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <span class="logo-text">Kafka POC</span>
+      </div>
+      <p-breadcrumb [model]="breadcrumbItems" class="breadcrumb" />
+    </div>
+    <div class="header-right">
+      <span class="user-info">Admin User</span>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <p-menu [model]="sidebarItems" class="sidebar-menu" />
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <span>&copy; {{ currentYear() }} Kafka POC UI. Tous droits reserves.</span>
+    </div>
+  </footer>
+</div>

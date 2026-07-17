@@ -29,5 +29,13 @@ export interface PersonDto {
      * Age peronne
      */
     age: number;
+    /**
+     * Rôle de la personne
+     */
+    role?: string;
+    /**
+     * Statut de la personne
+     */
+    status?: string;
 }
 

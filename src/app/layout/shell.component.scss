@@ -1,0 +1,133 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--p-surface-a, #ffffff);
+}
+
+// Header
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: var(--p-primary-50, #e9f5ff);
+  border-bottom: 1px solid var(--p-border-color, #dee2e6);
+  height: 64px;
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+
+    .logo {
+      .logo-text {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--p-primary-600, #0066cc);
+      }
+    }
+
+    .breadcrumb {
+      margin-left: 1rem;
+      padding: 0;
+      background: transparent;
+      border: none;
+    }
+  }
+
+  .header-right {
+    .user-info {
+      color: var(--p-text-secondary-color, #6c757d);
+      font-size: 0.9rem;
+    }
+  }
+}
+
+// Main Container
+.main-container {
+  display: flex;
+  flex: 1;
+}
+
+// Sidebar
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  background-color: var(--p-surface-b, #f8f9fa);
+  border-right: 1px solid var(--p-border-color, #dee2e6);
+  padding: 1rem 0;
+
+  .sidebar-menu {
+    width: 100%;
+    border: none;
+    background: transparent;
+
+    :deep(.p-menuitem) {
+      margin: 0;
+    }
+
+    :deep(.p-menuitem-link) {
+      padding: 0.75rem 1.5rem;
+      color: var(--p-text-color, #212529);
+      transition: background-color 0.2s;
+
+      &:hover {
+        background-color: var(--p-hover-color, #e9ecef);
+      }
+
+      &.router-link-active {
+        background-color: var(--p-primary-100, #d9eafc);
+        color: var(--p-primary-600, #0066cc);
+        border-right: 3px solid var(--p-primary-600, #0066cc);
+      }
+    }
+
+    :deep(.p-menuitem-icon) {
+      margin-right: 0.75rem;
+      color: var(--p-text-muted-color, #6c757d);
+    }
+
+    :deep(.p-submenu-header) {
+      padding: 0.75rem 1.5rem;
+      color: var(--p-text-color, #212529);
+      font-weight: 600;
+    }
+  }
+}
+
+// Main Content
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  background-color: var(--p-surface-a, #ffffff);
+}
+
+// Footer
+.footer {
+  padding: 1rem 2rem;
+  background-color: var(--p-surface-b, #f8f9fa);
+  border-top: 1px solid var(--p-border-color, #dee2e6);
+  text-align: center;
+
+  .footer-content {
+    color: var(--p-text-muted-color, #6c757d);
+    font-size: 0.85rem;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .header {
+    padding: 1rem;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .main-content {
+    padding: 1rem;
+  }
+}

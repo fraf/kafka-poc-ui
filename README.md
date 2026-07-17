@@ -79,6 +79,8 @@ ng serve
 Commandes appliquées :
 
 ```
+npm uninstall karma karma-chrome-launcher karma-coverage karma-jasmine karma-jasmine-html-reporter jasmine-core
+npm uninstall @types/jasmine
 ng add @playwright/test
 ng add @angular-eslint/schematics
 npm install --save-dev eslint-config-prettier eslint-plugin-prettier
@@ -114,17 +116,56 @@ npx prettier --write .
 
 Dans eslint.config.js, mettre à jour le prefix des selector de composants comme précisé à la création de l'app angular ; càd "kp" (cf. angular.json)
 
-## Installation Mistral VIBE
-
-1. Aller sur https://mistral.ai/fr/products/vibe/
-2. Prendre la version gratuite, créer un compte. Configurer l'espace admin, notamment otenir une API KEY.
-3. Se rendre à l'URL du chat : https://chat.mistral.ai/chat
-4. Suivre la documentation vibe pour l'installation : https://docs.mistral.ai/vibe/code/cli/install-setup
-ou
-1. Possibilité d'utilisé le plugin cline sous VSCode et de la branche sur mistral AI (API KEY à préciser requise)
-
 ## Installation de PrimeNG
 npm install primeng@latest @primeng/themes (ajouter --legacy-peer-deps pour ignorer les dependances et forcer l'install même si non aligné avec version angular)
 
-## Lancement de l'interface Angualr
+## Lancement de l'interface Angular
 ng serve --proxy-config proxy.conf.json (si proxy CORS présent côté front end au lieu de backend)
+
+## Installation Cursor (Branche VSCode optimisé pour le développement par IA)
+
+
+## Installation Mistral VIBE
+
+1. Aller sur https://mistral.ai/fr/products/vibe/
+2. Prendre la version gratuite, créer un compte. Configurer l'espace admin, notamment obtenir une API KEY.
+3. Se rendre à l'URL du chat (devenu vibe) : https://chat.mistral.ai/chat
+4. Suivre la documentation vibe pour l'installation : https://docs.mistral.ai/vibe/code/cli/install-setup
+ou
+1. Possibilité d'utilisé le plugin cline sous VSCode et de le brancher sur mistral AI (API KEY à préciser requise)
+
+# Installation de Mistral Vibe CLI (<=> Claude Code avec console)
+1. Télécharger mistral vide cli
+  - Suivre la procédure d'install sous powershell : https://docs.mistral.ai/vibe/code/cli/install-setup
+  ```powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"```
+  puis
+  ```uv tool install mistral-vibe```
+2. Entrer son Api key et créer le fichier de conf dans rootProject/.vibe/config.toml pour configurer les serveurs MCP
+3. Installer les skills . https://agentskills.io/specification
+  - Créez le dossier où Vibe cherche les skills du projet
+  ```mkdir -p .vibe/skills```
+4. Installer les skills de base
+  ```npx skills add vercel-labs/agent-skills -a mistral-vibe```
+  Choisir, dans le cadre d'angular, uniquement 
+  ```web-design-guidelines``` et ```writing-guidelines```
+
+4. Installer les skills Angular
+  ```npx skills add analogjs/angular-skills -a mistral-vibe```
+  Choisir tous les skills
+
+5. Vérification
+  - Entrer la commande ```vibe``` et voir les skills, models et serveurs MCP chargé
+
+
+NOTE : 
+1. pour changer de model, entrer : 
+  - ```/model mistral-large``` : Le cerveau le plus puissant. À utiliser quand vous avez un problème complexe, une architecture Angular à restructurer, ou une erreur de build persistante que vous ne comprenez pas. Il réfléchit plus longtemps mais est bien plus précis.
+  - ```mistral-medium``` : C'est le parfait équilibre pour 90% de vos tâches : écrire des composants, générer des tests, comprendre votre maquette Figma. C'est votre "développeur de terrain".
+  - ```mistral-small``` : Très rapide, idéal pour les petites tâches rapides comme : "Renomme ce fichier", "Ajoute ce commentaire", "Donne-moi le code de ce bouton".
+2. entrer une nouvelle api key :
+  - ```vibe --setup``` : relance une version init de vibe
+
+Switcher de model permet d'économiser des tokens.
+
+
+
