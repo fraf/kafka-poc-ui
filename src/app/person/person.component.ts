@@ -1,5 +1,5 @@
-import { Component, inject, signal, effect } from '@angular/core';
-import { PersonService } from './person.service';
+import { Component, inject, signal, effect, untracked } from '@angular/core';
+import { PersonRepository } from './person.repository';
 import { PersonDto } from './person.model';
 import { TableModule } from 'primeng/table';
 import { ButtonModule } from 'primeng/button';
@@ -11,15 +11,18 @@ import { ButtonModule } from 'primeng/button';
   imports: [TableModule, ButtonModule],
 })
 export class PersonComponent {
-  private personService = inject(PersonService);
+  private personRepository = inject(PersonRepository);
   protected persons = signal<Array<PersonDto | undefined>>([]);
   
   // On stocke le nombre de requêtes qu'il nous reste à lancer
   private remainingGenerations = 0;
+  
+  // Indique si une generation est en cours
+  protected isGenerating = signal(false);
 
   constructor() {
     effect(() => {
-      const gen = this.personService.generatedPersonResource.value();
+      const gen = this.personRepository.generatedPersonResource();
 
       if (gen) {
         this.persons.update((oldPersons) => {
@@ -33,7 +36,12 @@ export class PersonComponent {
         // des personnes à générer, on lance la SUIVANTE maintenant !
         if (this.remainingGenerations > 0) {
           this.remainingGenerations--;
-          this.personService.generateNewPerson();
+          untracked(() => {
+            this.personRepository.generateNewPerson();
+          });
+        } else {
+          // Plus de générations en attente, on désactive le loader du bouton
+          this.isGenerating.set(false);
         }
       }
     });
@@ -46,8 +54,9 @@ export class PersonComponent {
 
     // 2. On configure le nombre de générations restantes (quantity - 1 car on lance la 1ère tout de suite)
     this.remainingGenerations = quantity - 1;
+    this.isGenerating.set(true);
 
     // 3. On lance la toute première requête
-    this.personService.generateNewPerson();
+    this.personRepository.generateNewPerson();
   }
 }

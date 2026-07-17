@@ -1,7 +1,12 @@
-<div class="card">
+<div class="card" [style.cursor]="isGenerating() ? 'wait' : 'default'">
   <!-- On sort le bouton du tableau pour avoir une structure HTML propre -->
   <div style="margin-bottom: 1rem;">
-    <p-button label="Ajouter 3 personnes" (onClick)="addPersons(3)" />
+    <p-button 
+      [label]="isGenerating() ? 'Generation...' : 'Ajouter 3 personnes'" 
+      [icon]="isGenerating() ? 'pi pi-spin pi-spinner' : 'pi pi-plus'"
+      (onClick)="addPersons(3)" 
+      [disabled]="isGenerating()"
+    />
   </div>
 
   <!-- Tableau basique PrimeNG -->
@@ -23,7 +28,8 @@
       } @else {
         <tr>
           <td colspan="3" class="loading" style="color: var(--p-text-muted-color); font-style: italic;">
-            Ligne en cours de génération...
+            <i class="pi pi-spin pi-spinner" style="margin-right: 0.5rem;"></i>
+            Generation en cours...
           </td>
         </tr>
       }

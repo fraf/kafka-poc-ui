@@ -1,13 +1,11 @@
-import { Component, signal } from '@angular/core';
-import { PersonComponent } from "./person/person.component";
-import { ButtonDemo } from "./common/primeng-button-demo";
+import { Component } from '@angular/core';
+import { ShellComponent } from './layout/shell.component';
 
 @Component({
   selector: 'kp-root',
-  imports: [PersonComponent, ButtonDemo],
+  standalone: true,
+  imports: [ShellComponent],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {
-  protected readonly title = signal('kafka-poc-ui');
-}
+export class App {}

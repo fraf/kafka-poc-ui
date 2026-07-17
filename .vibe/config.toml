@@ -1,0 +1,61 @@
+active_model = "mistral-medium-3.5"
+theme = "dracula"
+
+[[mcp_servers]]
+name = "primeng"
+transport = "stdio"
+command = "npx"
+args = [
+    "-y",
+    "@primeng/mcp",
+]
+
+[[mcp_servers]]
+name = "figma"
+transport = "stdio"
+command = "npx"
+args = [
+  "-y",
+  "figma-developer-mcp",
+  "--figma-api-key=",
+  "--stdio"
+]
+
+[mcp_servers.env]
+FIGMA_PERSONAL_ACCESS_TOKEN = ""
+
+[tools.read_file]
+allowlist = [
+    "D:\\d\\travail\\workspace\\kafka-poc-ui\\src\\app\\*",
+]
+
+[tools.web_fetch]
+allowlist = [
+    "www.figma.com",
+]
+
+[tools.bash]
+allowlist = [
+    "D:\\*",
+    "cd",
+    "find",
+    "grep",
+    "head",
+    "ls",
+    "mkdir",
+    "npm run build",
+    "rm",
+    "sort",
+]
+
+[tools.write_file]
+allowlist = [
+    "D:\\d\\travail\\workspace\\kafka-poc-ui\\src\\app\\*",
+    "D:\\d\\travail\\workspace\\kafka-poc-ui\\src\\app\\layout\\*",
+    "D:\\d\\travail\\workspace\\kafka-poc-ui\\src\\app\\pages\\home\\*",
+    "D:\\d\\travail\\workspace\\kafka-poc-ui\\src\\app\\pages\\person\\*",
+]
+permission = "always"
+
+[tools.edit]
+permission = "always"

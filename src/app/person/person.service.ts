@@ -20,7 +20,7 @@ export class PersonService {
 
   // 2. La ressource pour récupérer UNE personne par ID
   public personByIdResource = httpResource<PersonDto>(() => {
-    this.activePersonId() !== null ? `${this.personUrl}/${this.activePersonId()}` : undefined
+    return this.activePersonId() !== null ? `${this.personUrl}/${this.activePersonId()}` : undefined
   });
 
   // 3. La ressource pour GÉNÉRER une personne
